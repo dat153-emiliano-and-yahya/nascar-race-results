@@ -1,0 +1,5 @@
+CREATE TABLE tracks (
+    track_id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    track_name VARCHAR(100) NOT NULL UNIQUE,
+    track_type VARCHAR(50) NOT NULL
+);
