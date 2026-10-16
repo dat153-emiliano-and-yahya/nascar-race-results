@@ -4,22 +4,414 @@
 
 _List each teammate, then record who held each role every sprint._
 
+*Since we are a team of two, we'll be leaving the Scrum Master field blank, but really we both worked as Scrum Master. 
+
 | Sprint | Product Owner | Scrum Master | Developer |
 |--------|---------------|--------------|-----------|
-| 01 | | | |
-| 02 | | | |
-| 03 | | | |
+| 01 |Emiliano | | Yahya |
+| 02 | Yahya | | Emiliano |
+| 03 | Emiliano | | Yahya |
 | 04 | | | |
 | 05 | | | |
 | 06 | | | |
 
 ## Source data
 
-_Where your data came from, why you chose it, and how it meets the project requirements._
+_Where your data came from, why you chose it, and how it meets the project requirements.
 
 ## Database design
 
 _Your 3NF analysis, your ER diagram (saved in `images/` and embedded here), and a description of each table, view, and function/procedure._
+
+### a. Functional dependencies
+
+1. drivers
+   
+driver_id -> driver_name
+No other dependencies.
+
+<br>
+
+2. teams
+   
+team_id -> team_name
+No other dependencies.
+
+<br>
+
+3. driver_teams
+
+driver_team_id -> driver_id, team_id
+No other dependencies.
+
+<br>
+
+4. cars
+
+car_id -> car_num
+No other dependencies.
+
+<br>
+
+5. manufacturers
+   
+manufacturer_id -> manufacturer_name
+No other dependencies.
+
+<br>
+
+6. models
+   
+model_id -> manufacturer_id, model_name
+No other dependencies.
+
+<br>
+
+7. car_models
+   
+car_model_id -> car_id, model_id, start_date, end_date
+No other dependencies.
+
+<br>
+
+8. team_cars
+   
+team_car_id -> driver_team_id, car_id, start_date, end_date
+No other dependencies.
+
+<br>
+
+9. tracks
+    
+track_id -> track_name, track_type
+No other dependencies.
+
+<br>
+
+10. series
+    
+series_id -> series_name
+No other dependencies.
+
+<br>
+
+11. races
+    
+race_id -> track_id, year, race_num, series_id
+No other dependencies.
+
+<br>
+
+12. race_results
+result_id -> race_id, driver_team_id, car_id, start_position, finish_position, laps_completed, laps_led, status, points_earned
+No other dependencies.
+
+
+<br><br>
+
+
+### b. Normal form checks
+
+#### First Normal Form (1NF)
+
+<br>
+
+**drivers**
+
+driver_id, as a primary key, is by definition unique and so holds a single, atomic value.
+
+driver_name only holds the name of one driver.
+
+<br>
+
+**teams**
+
+team_id, as a primary key, is by definition unique and so holds a single, atomic value.
+
+team_name only holds the name of one team.
+
+<br>
+
+**cars**
+
+car_id, as a primary key, is by definition unique and so holds a single, atomic value.
+
+car_num only holds a single car entry number.
+
+<br>
+
+**manufacturers**
+
+manufacturer_id, as a primary key, is by definition unique and so holds a single, atomic value.
+
+manufacturer_name only holds the name of one manufacturer.
+
+<br>
+
+**models**
+
+model_id, as a primary key, is by definition unique and so holds a single, atomic value.
+
+manufacturer_id, as a foreign key, holds a single referencing ID value.
+
+model_name only holds the name of one vehicle model.
+
+<br>
+
+**tracks**
+
+track_id, as a primary key, is by definition unique and so holds a single, atomic value.
+
+track_name only holds the name of one track.
+
+track_type only holds a single track type classification.
+
+<br>
+
+**series**
+
+series_id, as a primary key, is by definition unique and so holds a single, atomic value.
+
+series_name only holds the name of one racing series.
+
+<br>
+
+**driver_teams**
+
+driver_team_id, as a primary key, is by definition unique and so holds a single, atomic value.
+
+driver_id, as a foreign key, holds a single referencing driver ID.
+
+team_id, as a foreign key, holds a single referencing team ID.
+
+<br>
+
+**team_cars**
+
+team_car_id, as a primary key, is by definition unique and so holds a single, atomic value.
+
+driver_team_id, as a foreign key, holds a single referencing driver-team ID.
+
+car_id, as a foreign key, holds a single referencing car ID.
+
+start_date holds a single calendar date value.
+
+end_date holds a single calendar date value.
+
+<br>
+
+**car_models**
+
+car_model_id, as a primary key, is by definition unique and so holds a single, atomic value.
+
+car_id, as a foreign key, holds a single referencing car ID.
+
+model_id, as a foreign key, holds a single referencing model ID.
+
+start_date holds a single calendar date value.
+
+end_date holds a single calendar date value.
+
+<br>
+
+**races**
+
+race_id, as a primary key, is by definition unique and so holds a single, atomic value.
+
+track_id, as a foreign key, holds a single referencing track ID.
+
+series_id, as a foreign key, holds a single referencing series ID.
+
+year holds a single calendar year integer value.
+
+race_num holds a single race event number.
+
+<br>
+
+**race_results**
+
+result_id, as a primary key, is by definition unique and so holds a single, atomic value.
+
+race_id, as a foreign key, holds a single referencing race ID.
+
+driver_team_id, as a foreign key, holds a single referencing driver-team ID.
+
+car_id, as a foreign key, holds a single referencing car ID.
+
+start_position holds a single integer starting position.
+
+finish_position holds a single integer finishing position.
+
+laps_completed holds a single integer count of completed laps.
+
+laps_led holds a single integer count of laps led.
+
+status holds a single finishing status description.
+
+points_earned holds a single integer point total.
+
+<br>
+
+Second Normal Form (2NF)
+There are no composite keys in the design, so the whole database is in 2nd normal form by definition.
+
+<br>
+
+#### Third Normal Form (3NF)
+
+<br>
+
+**drivers**
+
+driver_name only depends on driver_id, the primary key, and nothing else.
+
+<br>
+
+**teams**
+
+team_name only depends on team_id, the primary key, and nothing else.
+
+<br>
+
+**cars**
+
+car_num only depends on car_id, the primary key, and nothing else.
+
+<br>
+
+**manufacturers**
+
+manufacturer_name only depends on manufacturer_id, the primary key, and nothing else.
+
+<br>
+
+**models**
+
+The non-key column model_name only depends on model_id, the primary key, and nothing else.
+
+<br>
+
+**tracks**
+
+track_name and track_type only depend on track_id, the primary key, and nothing else.
+
+<br>
+
+**series**
+
+series_name only depends on series_id, the primary key, and nothing else.
+
+<br>
+
+**driver_teams**
+
+This table, only serving to bridge the many-to-many relationship between drivers and teams, has no non-key columns and is therefore in third normal form.
+
+<br>
+
+**team_cars**
+
+The non-key columns start_date, and end_date only depend on team_car_id, the primary key, and nothing else.
+
+<br>
+
+**car_models**
+
+The non-key columns start_date, and end_date only depend on car_model_id, the primary key, and nothing else.
+
+<br>
+
+**races**
+
+The non-key columns year, and race_num only depend on race_id, the primary key, and nothing else.
+
+<br>
+
+**race_results**
+
+The non-key columns start_position, finish_position, laps_completed, laps_led, status, and points_earned only depend on result_id, the primary key, and nothing else.
+
+<br>
+
+c. Resolving your Sprint 02 flags
+
+We expected this:
+Potential redundancy:
+Having team_id and manufacturer_id in race_results since it could be the same for many entries, but it’s put in there to protect against drivers changing teams and/or teams changing manufacturers, which does happen. 
+
+What turned out to be true, was that it was resolved. It was a real normalization problem, so we created the driver_teams, and car_models bridge tables to store that information in race_results as simply driver_team_id and car_id, storing a unique combination of a driver, a team, and their car (which contains the information about its manufacturer) without having to repeat the same values so much. 
+
+### d. Worked Decomposition
+
+
+#### 1. "Before" Version (Sprint 02 `race_results` Table)
+
+In our Sprint 02 draft, entity relationships were stored directly inside `race_results`:
+
+| `result_id` | `race_id` | `driver_id` | `team_id` | `manufacturer_id` | `car_number` | `start_position` | `finish_position` | `laps_completed` | `laps_led` | `status` | `points_earned` |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **1** | 101 | 10 (Erik Jones) | 5 (Legacy Motor Club) | 1 (Chevrolet) | 42 | 25 | 37 | 0 | 0 | Crash | 1 |
+| **2** | 102 | 10 (Erik Jones) | 5 (Legacy Motor Club) | 1 (Chevrolet) | 42 | 12 | 10 | 500 | 15 | Running | 32 |
+| **3** | 201 | 10 (Erik Jones) | 5 (Legacy Motor Club) | 2 (Toyota) | 42 | 15 | 8 | 200 | 2 | Running | 34 |
+| **4** | 202 | 10 (Erik Jones) | 5 (Legacy Motor Club) | 2 (Toyota) | 42 | 8 | 31 | 305 | 0 | Running | 6 |
+
+*(Note: Entity names in parentheses are included for readability; the table stored foreign key integers).*
+
+---
+
+#### 2. Anomalies Caused by the Sprint 02 Design
+
+* **Insertion Anomaly:** We cannot record that Legacy Motor Club (`team_id: 5`) signed Erik Jones (`driver_id: 10`) or agreed to switch car `#42` to Toyota (`manufacturer_id: 2`) for the 2024 season *before* a race actually occurs. Because `race_results` requires race-specific metrics like `start_position`, `finish_position`, `laps_completed`, and `status`, we would be forced to insert dummy or fake race performance rows just to log future contract and affiliation data.
+  
+* **Update Anomaly:** If we discover that car `#42` ran a different manufacturer or team during a specific stretch of races, or if a team reassignment was entered incorrectly, we have to perform updates across dozens or hundreds of historical rows in `race_results`. If an update query misses Row 3 or Row 4, our race history becomes inconsistent.
+  
+* **Deletion Anomaly:** If the 2024 race results (Rows 3 and 4) are deleted or purged from the database, we completely lose all historical record that Legacy Motor Club (`team_id: 5`) ever ran car `#42` with Toyota (`manufacturer_id: 2`).
+
+---
+
+#### 3. "After" Version (Sprint 03 Decomposed Schema)
+
+In Sprint 03, we eliminated these anomalies by removing `driver_id`, `team_id`, `manufacturer_id`, and `car_number` from `race_results`. We decomposed them into dedicated lookup tables (`cars`, `models`), temporal bridge tables (`driver_teams`, `team_cars`, `car_models`), and a clean event fact table (`race_results`).
+
+##### Table: `cars`
+| `car_id` | `car_num` |
+| :--- | :--- |
+| **102** | 42 |
+
+##### Table: `driver_teams`
+| `driver_team_id` | `driver_id` | `team_id` |
+| :--- | :--- | :--- |
+| **15** | 10 (Erik Jones) | 5 (Legacy Motor Club) |
+
+##### Table: `team_cars` (Temporal Bridge)
+| `team_car_id` | `driver_team_id` | `car_id` | `start_date` | `end_date` |
+| :--- | :--- | :--- | :--- | :--- |
+| **1** | 15 | 102 | 2023-01-01 | NULL |
+
+##### Table: `car_models` (Temporal Bridge)
+| `car_model_id` | `car_id` | `model_id` | `start_date` | `end_date` |
+| :--- | :--- | :--- | :--- | :--- |
+| **1** | 102 | 10 (Camaro ZL1 / Chevy) | 2023-01-01 | 2023-12-31 |
+| **2** | 102 | 20 (Camry XSE / Toyota) | 2024-01-01 | NULL |
+
+##### Table: `race_results` (Decomposed Fact Table)
+| `result_id` | `race_id` | `driver_team_id` | `car_id` | `start_position` | `finish_position` | `laps_completed` | `laps_led` | `status` | `points_earned` |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **1** | 101 | 15 | 102 | 25 | 37 | 0 | 0 | Crash | 1 |
+| **2** | 102 | 15 | 102 | 12 | 10 | 500 | 15 | Running | 32 |
+| **3** | 201 | 15 | 102 | 15 | 8 | 200 | 2 | Running | 34 |
+| **4** | 202 | 15 | 102 | 8 | 31 | 305 | 0 | Running | 6 |
+
+---
+
+How the Anomalies Are Eliminated:
+
+* **Insertion:** Future driver contracts, team affiliations, and manufacturer switches can now be inserted into `driver_teams`, `team_cars`, or `car_models` at any time using `start_date` and `end_date`, without needing any rows to exist in `race_results`.
+  
+* **Update:** Team and driver pairings now exist in exactly **one place** (`driver_teams`). Updating a driver's team association or a car's model now only requires changing a single date range row in a bridge table, which immediately applies to all historical queries without touching `race_results`.
+  
+* **Deletion:** Deleting rows from `race_results` now only removes performance stats for a specific race day. The underlying entity pairings and historical timeline in `team_cars` and `car_models` remain intact.
+
 
 ## Analysis and reflection questions
 
