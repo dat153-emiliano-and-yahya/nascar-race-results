@@ -336,10 +336,18 @@ The non-key columns start_position, finish_position, laps_completed, laps_led, s
 c. Resolving your Sprint 02 flags
 
 We expected this:
-Potential redundancy:
+
+<br>
+
+**Potential redundancy:**
+
 Having team_id and manufacturer_id in race_results since it could be the same for many entries, but it’s put in there to protect against drivers changing teams and/or teams changing manufacturers, which does happen. 
 
+<br>
+
 What turned out to be true, was that it was resolved. It was a real normalization problem, so we created the driver_teams, and car_models bridge tables to store that information in race_results as simply driver_team_id and car_id, storing a unique combination of a driver, a team, and their car (which contains the information about its manufacturer) without having to repeat the same values so much. 
+
+<br>
 
 ### d. Worked Decomposition
 
@@ -412,6 +420,13 @@ How the Anomalies Are Eliminated:
   
 * **Deletion:** Deleting rows from `race_results` now only removes performance stats for a specific race day. The underlying entity pairings and historical timeline in `team_cars` and `car_models` remain intact.
 
+<br>
+
+e) ER Diagram
+
+<img width="1393" height="958" alt="DAT 153 Project - NASCAR Database" src="https://github.com/user-attachments/assets/e00c0181-b90c-44ba-8c56-fa2719cb2106" />
+
+<br>
 
 ## Analysis and reflection questions
 
