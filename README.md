@@ -1,14 +1,13 @@
-# Project Name
+# Nascar Race Results
 
-_One or two sentences describing what your database is for._
+Our database's purpose is to examine various metrics from NASCAR race results and the drivers, teams, cars. tracks, and manufacturers across several years. 
 
 DAT 153: Database Programming, Davidson College, Fall 2026
 
 ## Team
 
-- Teammate 1 (`github-username`)
-- Teammate 2 (`github-username`)
-- Teammate 3 (`github-username`)
+- Emiliano Chahin (echahindc)
+- Yahya Sheikh (yahya1321)
 
 ## What's in this repository
 
