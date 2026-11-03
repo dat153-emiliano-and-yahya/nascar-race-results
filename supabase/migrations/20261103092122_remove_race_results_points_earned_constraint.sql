@@ -1,0 +1,2 @@
+ALTER TABLE race_results
+DROP CONSTRAINT IF EXISTS race_results_points_earned_check;
