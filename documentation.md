@@ -430,15 +430,34 @@ e) ER Diagram
 
 <br>
 
-Database Design
+While there was nothing in our schema changes that would be visible on our ERD (since we did not add or remove any columns or tables), we did make one important change regarding the data stored in the `track_type` column of the `tracks` table.
 
-While there was nothing in our schema changes that would be visible on our ERD (since we didn’t add or drop any columns or tables), we did (among minor changes to some constraints listed in the migration log) make one important change in the specific data we’re storing in the column track_type of the tracks table based on a compromise we had to made due to scope considerations and time constraints. Specifically, we found that the Atlanta track was repaved and changed type in 2022, something we did not expect, as we initially assumed a track’s type couldn’t change. This caused a normalization issue during our pipeline phase because now the track table was storing two entries for that same track, causing issues down the line as in races where each race there was matched to both entries. To fix this, while we could have further normalized the data by creating a track_types table with start and end dates, we decided against it because we concluded that our database was sufficiently complex for the scope of this project, but we would have done it if we had run into this issue during the creation of our schema. 
+Specifically, we discovered that the Atlanta track was repaved and changed track type in 2022. Initially, we assumed a track's type would never change. This caused a normalization issue during our ETL process because the `tracks` table contained two entries for the same track, which then caused races at that track to match multiple records.
 
-How to Rebuild the Database (Rebuild Test)
-Left join races, tracks, driver_teams, drivers, teams, and cars to race_results on their respective surrogate IDs
-Select the columns driver_name, team_name, car_num, track_name, track_type, year, race_num, start_position, finish_position, laps_completed, laps_led, status, points_earned from there
-Compare the cleaned flat data to the rebuilt data
-Print how many rows were rebuilt vs how many rows are in the flat table (note, due to the issue with the track types explained above, the rebuilt table will not be identified as identical to the flat table, but in this case, this is a deliberate choice, not an indication something is wrong). 
+To address this issue, we considered further normalizing the schema by creating a `track_types` table with start and end dates. However, we decided against this due to project scope and time constraints. We concluded that the database was already sufficiently complex, although we would likely have implemented this solution if we had discovered the issue during the schema design phase.
+
+# How to Rebuild the Database (Rebuild Test)
+
+1. Left join `races`, `tracks`, `driver_teams`, `drivers`, `teams`, and `cars` to `race_results` using their respective surrogate IDs.
+2. Select the columns:
+   - `driver_name`
+   - `team_name`
+   - `car_num`
+   - `track_name`
+   - `track_type`
+   - `year`
+   - `race_num`
+   - `start_position`
+   - `finish_position`
+   - `laps_completed`
+   - `laps_led`
+   - `status`
+   - `points_earned`
+3. Compare the cleaned flat data to the rebuilt data.
+4. Print how many rows were rebuilt versus how many rows exist in the flat table.
+
+> Note: Due to the Atlanta track type issue described above, the rebuilt table will not be identical to the flat table. This is an intentional design decision rather than an error.
+
 
 
 
@@ -447,15 +466,29 @@ Print how many rows were rebuilt vs how many rows are in the flat table (note, d
 ### Data sourcing and integration
 
 Data Sourcing and Integration
-Finding our initial data from the Kaggle site, which contains the great majority of our data, was quite easy, but then finding the specific information for the tables we added later in Sprint 3 was more challenging because since it wasn’t a dataset we were importing, but rather dates we needed to know, this involved researching the specific information we needed so we could hardcode it into our data. For data cleaning, we performed the common step of stripping strings of unnecessary whitespace and then did our own steps based on what our data needed. For us, this was dropping tables that existed in the raw csv file but that we were not using for our actual data due to a wide variety of reasons specified in the corresponding section of our ETL notebook, reaming some of the columns in our raw file to fit the names in our schema, and explicitly casting some of the columns we identified in the profiling stage that had potentially troubling data types just to make sure they were how they needed to be going forward, even if polars could have guessed their types correctly. Our transformation involved separating our data into the 12 tables of our 3NF schema and populating them. 
+Finding our initial dataset on Kaggle was straightforward because it contained the great majority of our required data. However, obtaining information for the tables added later in Sprint 3 was more challenging because it required researching specific historical information rather than importing additional datasets.
 
+For data cleaning, we stripped unnecessary whitespace from strings and performed additional project-specific cleaning steps. These included:
+
+- Dropping columns from the raw CSV that were not needed in our schema.
+- Renaming columns to align with our database schema.
+- Explicitly casting selected columns to ensure correct data types.
+
+Our transformation process involved separating the raw data into the twelve tables of our 3NF schema and populating each table appropriately.
 ### Design reflection
 
-In the beginning, there were some challenges for us in seeing how to design our schema because we weren’t so sure about how NASCAR worked in some situations, so in that initial Sprint 2 phase we weren’t completely sure about our cardinalities and how our tables should look. In Sprint 3, our schema went through a major redesign that doubled the amount of tables it had and changed the composition of the main bridge table race_results. That involved a lot of thinking in order to see how to actually get the cardinalities right and what to include in each table so our schema conformed to 3NF. Then, during Sprint 4, we found out that one of our relationships, tracks and track types, was actually a many-to-many relationship instead of one-to-many relationship. However, since this was an exception we found for just one of our tracks, which had its type change within our database’s timeframe, by that point we decided to just keep the earlier type and not change our schema, because we thought the additional complexity of creating a new bridge table wasn’t justified by the scope of our project, but we concluded that if we had known that earlier, we would have further normalized the schema to model that relationship accurately. 
+
+At the beginning of the project, one challenge was understanding NASCAR well enough to design the schema correctly. During Sprint 2, we were not completely confident about all cardinalities and relationships.
+
+In Sprint 3, the schema underwent a major redesign that doubled the number of tables and changed the composition of the `race_results` table. This required substantial analysis to ensure that all relationships were represented correctly and that the schema satisfied Third Normal Form (3NF).
+
+During Sprint 4, we discovered that tracks and track types represented a many-to-many relationship rather than a one-to-many relationship. However, because this issue only affected one track during the timeframe of our dataset, we decided not to introduce additional complexity into the schema. If this issue had been known earlier in the project, we would likely have normalized the schema further to represent the relationship accurately.
 
 ### Deployment and migration reflection
 
-As of Sprint 4, our only migrations after the initial ones involved removing constraints that were no longer compatible with our data, so we didn’t run into any issues. However, we are able to begin to see the differences in designing empty versus designing full, since when designing empty you don’t actually know if the data is going to adhere to all the constraints you think it needs, and we can see this happening with data types and the overall schema design too. 
+As of Sprint 4, our migrations beyond the initial schema creation primarily involved removing constraints that were no longer compatible with the data. Consequently, we did not encounter any major migration issues.
+
+This process helped demonstrate the difference between designing a schema theoretically and designing one with actual data. Working with real data revealed limitations in some assumptions regarding constraints, data types, and schema design.
 
 ### Project outcomes and learning
 
