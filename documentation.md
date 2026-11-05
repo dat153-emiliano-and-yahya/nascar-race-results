@@ -498,4 +498,4 @@ So far, this project has allowed us to see how data can be stored more efficient
 
 Gemini, SQL4DS, Pete Benbow
 
-_Any outside resources or tools that helped you._
+
