@@ -21,6 +21,57 @@ Where your data came from, why you chose it, and how it meets the project requir
 
 Our source data is composed primarily of a main Kaggle database where we get all of our raw data (except for the car models) in addition to the new bridge tables we created based on that data. All of the importing we do comes from this source. We chose this data because it was quite complete, having several measurements and details, we haven’t covered it in class, and it allowed for a sufficiently complex database. It was also convenient for us to have everything in one place, allowing us to focus on a single file. Then, we have a Jayski site with which we get the information for what model two of our 3 manufacturers ran across our time period: Chevrolet and Ford. However, we don’t actually import anything from this file; we just use it to assign the correct models to the cars across years. We chose this file because, similarly, it allowed us to get the data for Chevrolet and Ford in the same place and for all years, even if we couldn’t get the Toyota ones. We wanted to have this information to get the most accuracy and completeness possible in our database. Finally, we have 3 announcements from Toyota telling us which models they used for each year, but similarly, we hardcoded this data instead of importing it, and this was the easiest way to get this data. 
 
+### 1. NASCAR Cup Series Race & Points Data (2017–2024)
+
+- **Dataset Name:** NASCAR 2017–2024 Full Race & Points Data
+- **Source / Link:** [Kaggle Dataset by joeah99](https://www.kaggle.com/datasets/joeah99/nascar-2017-2024-full-race-points-data?resource=downloadResults)
+- **Date Retrieved:** October 29, 2026
+- **License / Terms of Use:** Open Data / Subject to Kaggle Terms of Service and original platform licensing (intended for public analytical and educational use).
+
+### 2. Ford & Chevrolet Manufacturer Model History
+
+- **Dataset Name:** Jayski Cup Series Manufacturer Statistics & Nameplate History
+- **Source / Link:** [Jayski Cup Manufacturers Stats](https://www.jayski.com/nascar-cup-series/cup-manufacturers-stats/)
+- **Date Retrieved:** November 3, 2026
+- **License / Terms of Use:** Copyright © Jayski's Silly Season Site / NASCAR Digital Media Network. Used under Fair Use guidelines for educational and academic research.
+
+### 3. Toyota Camry XSE Body Transition (2024)
+
+- **Dataset Name:** 2024 Toyota Camry XSE Cup Series Reveal Announcement
+- **Source / Link:** [NASCAR.com Toyota Camry XSE Press Release](https://www.nascar.com/news-media/2023/11/27/toyota-unveils-new-camry-xse-for-2024-cup-series/)
+- **Date Retrieved:** November 3, 2026
+- **License / Terms of Use:** Official Media Press Release / NASCAR Digital Media Rights. Used under Fair Use for academic research and documentation.
+
+### 4. Toyota Camry TRD Next Gen Transition (2022–2023)
+
+- **Dataset Name:** NASCAR Next Gen Manufacturer Unveiling (Toyota Camry TRD)
+- **Source / Link:** [Motor Sport Magazine Article](https://www.motorsportmagazine.com/articles/us-scene/nascar/nascar-unveils-next-gen-camaro-mustang-and-camry-for-2022-season/)
+- **Date Retrieved:** November 3, 2026
+- **License / Terms of Use:** Public Media/Editorial Press Release. Used under Fair Use for academic documentation.
+
+### 5. Toyota Gen-6 Camry Historical Record (2017–2021)
+
+- **Dataset Name:** Toyota Racing Heritage & Gen-6 Cup Series Specs
+- **Source / Link:** [Jayski Cup Manufacturers Stats](https://www.jayski.com/nascar-cup-series/cup-manufacturers-stats/)
+- **Date Retrieved:** November 3, 2026
+- **License / Terms of Use:** Copyright © Jayski's Silly Season Site / NASCAR Digital Media Network. Used under Fair Use for academic research.
+
+## Table Source Mapping
+
+| Table | Source |
+|---------|---------|
+| drivers | External Data Set (Kaggle) - Directly from raw data |
+| teams | External Data Set (Kaggle) - Directly from raw data |
+| cars | External Data Set (Kaggle) - Directly from raw data |
+| manufacturers | External Data Set (Kaggle) - Directly from raw data |
+| tracks | External Data Set (Kaggle) - Directly from raw data |
+| series | External Data Set (Kaggle). Not a column in Kaggle, but the raw database was about the NASCAR Cup Series, so that is where we obtained the series information. Included to allow future expansion. |
+| driver_teams | External Data Set (Kaggle). Values come from the raw data, but this is a bridge table created from drivers and teams. |
+| models | External Data Sets (Jayski + Toyota Press Releases). |
+| races | External Data Set (Kaggle). Year and race number come directly from the raw data; track information comes from the tracks table. |
+| team_cars | External Data Set (Kaggle). Bridge table joining driver_teams and cars. Start and end dates are calculated from the minimum and maximum dates found in the source data. |
+| car_models | External Data Sets (Jayski + Toyota Press Releases). Uses information from the models table. |
+| race_results | External Data Set (Kaggle). Race ID, driver team ID, and car ID come from their respective tables; all remaining values come directly from the raw data. |
 ## Database design
 
 _Your 3NF analysis, your ER diagram (saved in `images/` and embedded here), and a description of each table, view, and function/procedure._
