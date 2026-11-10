@@ -12,7 +12,7 @@ _List each teammate, then record who held each role every sprint._
 | 02 | Yahya | | Emiliano |
 | 03 | Emiliano | | Yahya |
 | 04 | Yahya|  | Emiliano |
-| 05 | | | |
+| 05 | Emiliano | | Yahya |
 | 06 | | | |
 
 ## Source data
