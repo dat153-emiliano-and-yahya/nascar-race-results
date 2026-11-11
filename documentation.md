@@ -481,11 +481,58 @@ e) ER Diagram
 
 <br>
 
-While there was nothing in our schema changes that would be visible on our ERD (since we did not add or remove any columns or tables), we did make one important change regarding the data stored in the `track_type` column of the `tracks` table.
+For Sprint 4, while there was nothing in our schema changes that would be visible on our ERD (since we did not add or remove any columns or tables), we did make one important change regarding the data stored in the `track_type` column of the `tracks` table.
 
 Specifically, we discovered that the Atlanta track was repaved and changed track type in 2022. Initially, we assumed a track's type would never change. This caused a normalization issue during our ETL process because the `tracks` table contained two entries for the same track, which then caused races at that track to match multiple records.
 
 To address this issue, we considered further normalizing the schema by creating a `track_types` table with start and end dates. However, we decided against this due to project scope and time constraints. We concluded that the database was already sufficiently complex, although we would likely have implemented this solution if we had discovered the issue during the schema design phase.
+
+<br>
+
+Views, Functions, and Indexes
+
+**View: vw_driver_race_performance**: This view provides a dashboard race analysts could use by showing the performance of each driver across all races. It shows the year of a race, the number of that race, the name of the track of that race, the track's type, the driver's name, their team's name, their car number, their starting and finish positions, the computed value from our function (described in more detail below) that represents the amount of positions gained by the driver in that race, the laps completed by them, the laps led by them, the points they earned in that race and their status at the end. It is essentially like having the flat table, only that here the columns are presented in a more logical order (less relevant columns not showing), and most importantly, the results are always up-to-date and accurate (anomaly-free) when the query is run. It is saving the hassle of having to do this complex 6-table join by having it ready and it is not materialized because the point of it is for it to be up-to-date.
+
+<br>
+
+**Function: fn_positions_gained(p_start_position INTEGER, p_finish_position INTEGER):** This function calculates the net positions gained by a driver in a race. It is calculated by the taking the p_start_position parameter (what position the driver started the race in) and subtracting it from the p_finish_position parameter (what position the driver finished the race in). It is done in this order, and not the finish position minus the starting position which might seem more intuitive, because in a race a lower number means a higher finishing position, and calculating it the other way around would give the opposite information. To illustrate this, if a driver started the race in position 24 and ended it in position 5, they gained 24-5 = 19 positions. If we did this the other way around, the math would tell us that they gained 5-24 = -19 positions, or in other words, lost 19 positions, which is not true. An example call of it is as follows:
+
+<br>
+
+SELECT 
+    r.year,
+    r.race_num,
+    rr.start_position,
+    rr.finish_position,
+    fn_positions_gained(rr.start_position, rr.finish_position) AS positions_gained
+FROM race_results rr
+JOIN races r ON rr.race_id = r.race_id
+WHERE rr.finish_position = 1
+ORDER BY r.year DESC, r.race_num DESC
+LIMIT 5;
+
+<br>
+
+This query shows us the net positions gained by the winners of the 5 most recent races, i.e. how many positions higher up did they end in compared to where they started. 
+
+<br>
+
+**Index: ix_race_results_finish_position:** This is an index on the finish_position column in race_results. It was made because filtering by that specific column would be pretty common, for example to get the winner of a race or group of races (finish_position = 1), to get the podium of a race or group of races (finish_position >= 3), or any other placement that could be of interest or need to the person querying the database. 
+
+<br>
+
+For the following example query:
+
+<br>
+
+EXPLAIN ANALYZE 
+SELECT * 
+FROM race_results 
+WHERE finish_position = 1;
+
+<br>
+
+EXPLAIN ANALYZE showed an execution time of 2.273 ms without the index, removing 11021 rows through a sequential scan, compared to 1.057 ms through a bitmap index scan, a reduction of more than half, proving the effectiveness of the index. 
 
 # How to Rebuild the Database (Rebuild Test)
 
