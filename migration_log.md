@@ -48,4 +48,12 @@ A running record of every schema change made to the live Supabase database after
 **Why**: In a similar fashion to the preceding migration, this constraint needed to be removed because it was found during profiling that points, contrary to the original assumption that led to the implementation of this constraint, could, in fact, be negative, representing when a driver gets penalized. 
 
 
+## 2026-11-10: Adding a view, a function, and an index
+
+**Migration file**
+`supabase/migrations/20261110205206_add_view_function_index`
+
+**What changed:** We added a view, vw_driver_race_performance; a function, fn_positions_gained; and an index, race_results_finish_position, on the finish_position column of the race_results table. 
+
+**Why**: The view, which, per row of race_results, shows several of the attributes in race_results plus some others, would be for a race analyst wanting to have a consolidated dashboard they can easily refer to for driver performances. The function saves someone querying the database from having to calculate how many positions a driver gained or lost in net terms over a race. It is also included as one of the columns in the view for convenience. The index speeds up the querying of a race's winner, podium, or any other position desired, something which is likely to be very popular. The view also benefits from it because the column it indexes, race_results.finish_position, is one of the columns included and is also used in a boolean calculation to determine if a driver is a winner or not. EXPLAIN ANALYZE showed a reduction of over 50% with the index compared to without it, dropping from 2.273 ms to 1.057. 
 
