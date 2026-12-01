@@ -563,7 +563,6 @@ EXPLAIN ANALYZE showed an execution time of 2.273 ms without the index, removing
 
 ### Data sourcing and integration
 
-Data Sourcing and Integration
 Finding our initial dataset on Kaggle was straightforward because it contained the great majority of our required data. However, obtaining information for the tables added later in Sprint 3 was more challenging because it required researching specific historical information rather than importing additional datasets.
 
 For data cleaning, we stripped unnecessary whitespace from strings and performed additional project-specific cleaning steps. These included:
