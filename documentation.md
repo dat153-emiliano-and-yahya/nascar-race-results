@@ -590,12 +590,23 @@ This process helped demonstrate the difference between designing a schema theore
 
 Similarly, as of Sprint 5, we did not run into any issues, since views, functions, and indexes not affecting the structure of the data or the values themselves made the fact that there was data already inside not particularly problematic. For security, we did run into the issue of not being able to create a role, but that was due to factors outside of our control which affected everyone involved in this project, not just us. If we were setting this database up for production use, taking factors such as downtime or data loss into account, we would have probably created more indexes, views, and functions according to the needs of the client to speed up and make more convenient whatever would have been prudent to speed up and make more convenient, and we would have found a way to introduce security to prevent data loss or alteration. 
 
+As of the sixth and final sprint, we have faced no further issues.
+
 ### Project outcomes and learning
 
-So far, this project has allowed us to see how data can be stored more efficiently than in just a single table by having it in a normalized database. Furthermore, it has allowed us to see the tools we can employ to make the use of the database as easy as possible for its users. It has made us think of all the times we have clicked on a button on a website or app where a view, function, or index was somehow involved. Finally, the November 12 lesson on SQL injection, the preview for what we ended up checking for the second part of the fifth deliverable in Sprint 5, let us understand why it was important for us to have checked that, given the ease with which such attacks can be made. Although not something we did directly in this project, that class also let us see from the searching demonstrations we did with the library catalog that whenever we're using a search bar in any kind of program we might as well be implicitly writing a SELECT statement, being declarative by specifying what we want just like how SQL queries are. This helped us realize how databases can be used for actual business purposes and for that reason how important it is to have them done correctly and efficiently. 
+So far, this project has allowed us to see how data can be stored more efficiently than in just a single table by having it in a normalized database. Furthermore, it has allowed us to see the tools we can employ to make the use of the database as easy as possible for its users. It has made us think of all the times we have clicked on a button on a website or app where a view, function, or index was somehow involved. Finally, the November 12 lesson on SQL injection, the preview for what we ended up checking for the second part of the fifth deliverable in Sprint 5, let us understand why it was important for us to have checked that, given the ease with which such attacks can be made. Although not something we did directly in this project, that class also let us see from the searching demonstrations we did with the library catalog that whenever we're using a search bar in any kind of program we might as well be implicitly writing a SELECT statement, being declarative by specifying what we want just like how SQL queries are. This helped us realize how databases can be used for actual business purposes and for that reason how important it is to have them done correctly and efficiently. As we wrap up the project in Sprint 6, we are able to say we have acquired a good understanding of the use of databases in the real world. 
+
 
 ## Acknowledgments
 
-Gemini, SQL4DS, Pete Benbow
+Gemini: Following the designation of the project as a yellow assignment, we used Gemini to help us get our ideas, structure, and code clear when we were stuck and didn’t know how to proceed, after already thinking about what we wanted to do and devising a way to do it, trying our best to do it right ourselves first and only then resorting to it when we really needed help and didn’t have time in our schedules to go to office hours before the deadline. It was especially important in Sprint 3, to tackle the normalization challenges we faced after we really couldn’t figure it out ourselves, and Sprint 4, to get our Polars syntax correct when we didn’t understand the errors we were getting (since we were both unfamiliar with the language) and for help when we felt stuck doing tasks we didn’t know how to write code for and couldn’t find elsewhere. 
+
+SQL4DS: We used it to understand and clear up any concepts behind tasks throughout the sprints. It was especially important during Sprint 4 to review and fully understand Polars. 
+
+Prof. Pete Benbow - As our professor, he was instrumental throughout our project, giving us guidance when we needed it through many appointments booked and feedback on our progress, especially early on when we were beginning to create our normalized structure. 
+
+
+
+
 
 

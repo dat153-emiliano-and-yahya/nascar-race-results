@@ -1,6 +1,6 @@
 # Nascar Race Results
 
-Our database's purpose is to examine various metrics from NASCAR race results and the drivers, teams, cars. tracks, and manufacturers across several years. 
+Our database's purpose is to examine various metrics from NASCAR race results and the drivers, teams, cars. tracks, and manufacturers across several years. This would be of use both in the professional world, such as for race analysts, when, for example, they want to see how their team is performing, and in the amateur world, for any fan wanting to see details about their favorite teams, manufacturers, drivers, etc. Its data comes from a Kaggle database containing data for all races between 2017 and 2024. Additionally, press releases from different manufacturers were used to accurately assign the correct manufacturer to the correct team depending on the year. The place to look first would be documentation.md, where the contents and structure of the database, as well as the design process, are explained in detail. 
 
 DAT 153: Database Programming, Davidson College, Fall 2026
 
